@@ -3,6 +3,12 @@ from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="TrialScope", description="AI Regulatory and Compliance Co-Pilot for Indian Clinical Trials")
 
+@app.get("/")
+async def live():
+    return {
+        "message":"FastAPI server online"
+    }
+
 #CORS setup
 #allow_origins: which origins are allowed to make cross-origin requests to the server
 #allow_methods: which HTTP methods are allowed for cross-origin requests
