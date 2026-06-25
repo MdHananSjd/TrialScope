@@ -1,9 +1,9 @@
 # TrialScope
 > **Production-Grade, Reasoning-First RAG Core for Autonomous Clinical Trial Regulatory Auditing**
 
-ProtocolIQ is a high-performance, domain-specific Retrieval-Augmented Generation (RAG) platform engineered to automate compliance pre-screening for clinical trial protocols against dynamic statutory frameworks. 
+TrialScope is a high-performance, domain-specific Retrieval-Augmented Generation (RAG) platform engineered to automate compliance pre-screening for clinical trial protocols against dynamic statutory frameworks. 
 
-Traditional naive RAG architectures rely on mathematical token similarity (vector embeddings) and rigid text splitting—which inherently destroy the dense hierarchy, nested provisions, and cross-references found in government gazettes. ProtocolIQ solves this by bypassing vector databases entirely, implementing a **vectorless, deterministic hierarchical tree-indexing paradigm** that maps unstructured legal corpora into machine-readable JSON nodes for exact algorithmic navigation.
+Traditional naive RAG architectures rely on mathematical token similarity (vector embeddings) and rigid text splitting—which inherently destroy the dense hierarchy, nested provisions, and cross-references found in government gazettes. TrialScope solves this by bypassing vector databases entirely, implementing a **vectorless, deterministic hierarchical tree-indexing paradigm** that maps unstructured legal corpora into machine-readable JSON nodes for exact algorithmic navigation.
 
 ---
 
