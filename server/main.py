@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from middleware.exception_handler import catch_exception_middleware
 
 app = FastAPI(title="TrialScope", description="AI Regulatory and Compliance Co-Pilot for Indian Clinical Trials")
 
@@ -23,6 +24,7 @@ app.add_middleware(
 )
 
 #middleware exception handlers
+app.middleware("http")(catch_exception_middleware) #this line adds the exception handler function to the fastapi app middleware and is called for every http req
 
 #routers
 
