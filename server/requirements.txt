@@ -1,0 +1,31 @@
+#web framework
+fastapi
+uvicorn[standard]
+python-multipart #for file uploads
+
+#langchain & ecosystem
+langchain
+langchain-community 
+langchain-core #for custom chains
+langchain-groq 
+
+#Vector database
+# vectorstore
+#ChromaDB
+pinecone
+
+#Embeddings
+#sentence-transformers
+#langchain-google-generative-ai
+langchain-google-genai
+
+#PDF parsing
+PyPDF #backend for pypdf loader via langchain community
+
+#typing and utils
+pydantic
+requests
+tqdm
+
+#optional logging
+loguru
