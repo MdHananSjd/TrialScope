@@ -11,10 +11,6 @@ async def live():
     }
 
 #CORS setup
-#allow_origins: which origins are allowed to make cross-origin requests to the server
-#allow_methods: which HTTP methods are allowed for cross-origin requests
-#allow_credentials: specifies whether credentials (such as cookies or authorization headers) are allowed in cross-origin requests
-#allow_headers: which headers are allowed in cross-origin requests
 app.add_middleware(
     CORSMiddleware, 
     allow_origins=["*"],
@@ -24,7 +20,7 @@ app.add_middleware(
 )
 
 #middleware exception handlers
-app.middleware("http")(catch_exception_middleware) #this line adds the exception handler function to the fastapi app middleware and is called for every http req
+app.middleware("http")(catch_exception_middleware) # adds the exception handler function to the fastapi app middleware and is called for every http req
 
 #routers
 

@@ -17,6 +17,7 @@ def get_llm_chain(retriever):
 
     prompt = PromptTemplate(
         input_variables=["context", "query"],
+        #sample prompt from chatgpt
         template="""
         STRICT MODE
         If any required section of the output schema cannot be populated from the context, write NOT AVAILABLE IN CONTEXT rather than omitting the field.
