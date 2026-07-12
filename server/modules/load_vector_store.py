@@ -25,4 +25,44 @@ pc = Pinecone(api_key=PINECONE_API_KEY)
 spec=ServerlessSpec(cloud="aws", region=PINECONE_ENV)
 existing_indexes = [i["name"] for i in pc.list_indexes()] 
 
+if PINECONE_INDEX not in existing_indexes:
+    pc.create_index(
+        name=PINECONE_INDEX_NAME,
+        dimension=768,
+        metric='cosine', #cuz im using cosine similarity
+        spec=spec
+    )
+    while not pc.describe_index(PINECONE_INDEX_NAME).status["ready"]:
+        time.sleep(1)
 
+index = pc.Index(PINECONE_INDEX_NAME)
+
+#load, split, embed and upsert pdf docs content
+def load_vectorstore(uploaded_files):
+    embed_model = GoogleGenerativeAIEmbeddings(model="models/embedding-001")
+    file_path = []
+
+    #1. upload 
+    for file in uploaded_files:
+        save_path = Path(UPLOAD_DIR)/file.filename 
+        with open(save_path, "wb") as f:
+            f.write(file.file.read())
+        file_path.append(str(save_path))
+    
+    #2. split
+    for file_path in file_path:
+        loader = PyPDFLoader(file_path)
+        documents = loader.load()
+
+        splitter = RecursiveCharacterTextSplitter(chunks=500, chunk_overlap=100)
+        chunks = splitter.split_documents(documents)
+
+        texts = [chunk.page_content for chunk in chunks] 
+        metadata = [chunk.metadata for chunk in chunks]
+        ids = [f"{Path(file_path).stem}-{i}" for i in range(chunks)]
+
+    #3. embed
+    print("Embedding chunks")
+    embedding = embed_model.embed_documents(texts)
+
+    #4. upsert
