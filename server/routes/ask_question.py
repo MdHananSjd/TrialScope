@@ -31,6 +31,24 @@ async def ask_question(question: str = Form(...)):
             ) for match in res["matches"]
         ]
 
+        class SimpleRetriever(BaseRetriever):
+            tags: Optional[List[str]] = Field(default_factory=list)
+            metadata: Optional[dict] = Field(default_factory=dict)
+
+            def __init__(self, documents:str) -> List[Document]:
+                super().__init__()
+                self._docs = documents
+            
+            def get_relevant_documents(self, query:str) -> List[Document]:
+                return self._docs
+        
+        retriever = SimpleRetriever(docs)
+        chain = get_llm_chain(retriever)
+        result = query_chain(chain, question)
+
+        logger.info("Query is successful!")
+        return result
+
     except Exception as e:
         logger.Exception("Error processing question")
         JSONResponse(
