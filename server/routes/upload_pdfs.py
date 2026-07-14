@@ -1,15 +1,21 @@
 from fastapi import APIRouter, UploadFile, File
-from typing import List
+from typing import List, Optional
 from modules.load_vector_store import load_vectorstore
 from fastapi.responses import JSONResponse
 from logger import logger
 
-
 router = APIRouter()
 
 @router.post("/upload_pdfs/")
-async def upload_files(files:list[UploadFile] = File(...)):
+async def upload_files(files: Optional[list[UploadFile]] = None):
     try:
+
+        if not files:
+            logger.info("Recieved upload files: None")
+            return{
+                "message" : "Endpoint reached successfully but no documents attached"
+            }
+
         logger.info("Recieved uploaded files")
         load_vectorstore(files)
         logger.info("Documents added to vector store!")

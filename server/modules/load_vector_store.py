@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 from tqdm.auto import tqdm
 from pinecone import Pinecone, ServerlessSpec
 from langchain_community.document_loaders import PyPDFLoader
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
 load_dotenv()
@@ -25,7 +25,7 @@ pc = Pinecone(api_key=PINECONE_API_KEY)
 spec=ServerlessSpec(cloud="aws", region=PINECONE_ENV)
 existing_indexes = [i["name"] for i in pc.list_indexes()] 
 
-if PINECONE_INDEX not in existing_indexes:
+if PINECONE_INDEX_NAME not in existing_indexes:
     pc.create_index(
         name=PINECONE_INDEX_NAME,
         dimension=768,

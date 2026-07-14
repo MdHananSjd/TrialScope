@@ -1,5 +1,5 @@
-from langchain.prompts import PromptTemplate
-from langchain.chains import RetrievalQA
+from langchain_core.prompts import PromptTemplate
+from langchain_classic.chains import RetrievalQA  # Corrected for LangChain v1 structural updates
 from langchain_groq import ChatGroq
 from dotenv import load_dotenv
 import os
@@ -160,8 +160,8 @@ def get_llm_chain(retriever):
         Domain 1
         Domain 2
         2. REGULATORY OBLIGATIONS IDENTIFIED
-        Obligation	Requirement	Citation
-        ...	...	...
+        Obligation  Requirement Citation
+        ... ... ...
         3. PROTOCOL EVALUATION
 
         For each obligation:
