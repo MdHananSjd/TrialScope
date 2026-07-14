@@ -66,3 +66,9 @@ def load_vectorstore(uploaded_files):
     embedding = embed_model.embed_documents(texts)
 
     #4. upsert
+    print("Upserting Embeddings...")
+    with tqdm (total=embedding, desc = "Upserting to Pinecone") as progress:
+        index.upsert(vectors=zip(ids, embedding, metadata))
+        progress.update(len(embedding))
+    
+    
