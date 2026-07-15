@@ -192,7 +192,3 @@ Runs a compliance audit query against the ingested policy and statutory corpus.
 - [ ] Web UI for non-technical compliance reviewers
 
 ---
-
-## License
-
-This project is licensed under the MIT License. See `LICENSE` for details.
